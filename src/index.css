@@ -1,10 +1,21 @@
 @import "tailwindcss";
 
+/* Fuentes propias, recortadas a los caracteres del español y los pesos que se usan (licencia OFL). */
+@font-face { font-family: "Instrument Sans"; font-weight: 400 600; font-display: swap; src: url("./assets/fonts/instrument-sans.woff2") format("woff2"); }
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 600 800; font-display: swap; src: url("./assets/fonts/bricolage-grotesque.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; font-display: swap; src: url("./assets/fonts/jetbrains-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 600; font-display: swap; src: url("./assets/fonts/jetbrains-mono-600.woff2") format("woff2"); }
+/* Respaldo con las mismas medidas mientras bajan las fuentes: así el texto no brinca al cambiar. */
+@font-face { font-family: "Respaldo texto"; font-weight: 400; src: local("Arial"), local("ArialMT"), local("Roboto"), local("Liberation Sans"); size-adjust: 101.4%; ascent-override: 95.7%; descent-override: 24.7%; line-gap-override: 0%; }
+@font-face { font-family: "Respaldo texto"; font-weight: 600; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Liberation Sans Bold"); size-adjust: 98%; ascent-override: 99%; descent-override: 25.5%; line-gap-override: 0%; }
+@font-face { font-family: "Respaldo titulos"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Liberation Sans Bold"); size-adjust: 97.2%; ascent-override: 95.7%; descent-override: 27.8%; line-gap-override: 0%; }
+@font-face { font-family: "Respaldo mono"; src: local("Courier New"), local("CourierNewPSMT"), local("Roboto Mono"), local("Droid Sans Mono"), local("Liberation Mono"); ascent-override: 102%; descent-override: 30%; line-gap-override: 0%; }
+
 /* Identidad Sucova: tinta, petróleo CURH, verde Fadi, ámbar (punto decimal) y papel. */
 @theme {
-  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: "Instrument Sans", "Respaldo texto", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Bricolage Grotesque", "Respaldo titulos", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Respaldo mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --color-ink: #17211d;
   --color-ink-800: #1f2c27;
@@ -42,6 +53,29 @@ h1, h2, h3 { font-family: var(--font-display); }
   mask-image: radial-gradient(ellipse at center, #000 25%, transparent 75%);
 }
 
+/* Brillo verde. Un degradado en vez de blur(): se ve igual y no cuesta al dibujar en el teléfono. */
+.brillo {
+  background: radial-gradient(closest-side, rgb(13 92 70 / .96), rgb(13 92 70 / .8) 34%, rgb(13 92 70 / .46) 56%, rgb(13 92 70 / .14) 78%, transparent);
+}
+
+/* Logotipo: negativo sobre el inicio oscuro, positivo en lo demás. */
+:root { --logo-tinta: #17211d; --logo-fondo: #ffffff; --logo-lema: #0d5c46; }
+#cabecera:not([data-solid]) { --logo-tinta: #ffffff; --logo-fondo: #17211d; --logo-lema: #e5b454; }
+
+/* Entrada del inicio: el texto se ve desde el primer momento, solo se desliza. */
+.entra-texto { animation: deslizar .7s cubic-bezier(.22, 1, .36, 1); }
+.entra-tarjetas { animation: acercar .8s .2s cubic-bezier(.22, 1, .36, 1) backwards; }
+@keyframes deslizar { from { transform: translateY(24px); } }
+@keyframes acercar { from { opacity: 0; transform: scale(.96); } }
+
+/* Secciones que aparecen al bajar. Sin JavaScript (sin .js) se ven siempre. */
+.js .aparece { opacity: 0; transform: translateY(20px); }
+.js .aparece.visible { opacity: 1; transform: none; transition: opacity .6s cubic-bezier(.22, 1, .36, 1) var(--espera, 0s), transform .6s cubic-bezier(.22, 1, .36, 1) var(--espera, 0s); }
+.en-pausa * { animation-play-state: paused; }
+html:not(.js) .solo-js { display: none; }
+html:not(.js) #cabecera { position: absolute; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .js .aparece { opacity: 1; transform: none; }
 }

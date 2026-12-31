@@ -41,28 +41,17 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <!-- Al compilar, el CSS y el JS quedan dentro del HTML (vite.config.js) -->
+    <link rel="preload" href="/src/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <script>document.documentElement.classList.add("js")</script>
+    <link rel="stylesheet" href="/src/index.css" />
 
     <!-- Datos estructurados (Organization, WebSite, WebPage, SoftwareApplication, FAQPage) -->
     <script type="application/ld+json">__JSONLD__</script>
   </head>
   <body>
-    <div id="root"></div>
-    <noscript>
-      <main style="font-family:sans-serif;max-width:48rem;margin:2rem auto;padding:0 1rem">
-        <h1>Sucova, software y contabilidad</h1>
-        <p>Servicios contables, equipos de cómputo para negocios (venta, instalación y configuración, mantenimiento y soporte), desarrollo de software y consultoría de software.</p>
-        <h2>CURH</h2>
-        <p>Nuestro sistema de recursos humanos: personal, horarios, asistencia, incidencias y pre-nómina: <a href="https://curh.sucova.cloud">curh.sucova.cloud</a>.</p>
-        <h2>Fadi</h2>
-        <p>Nuestro sistema de facturación electrónica CFDI 4.0, con tesorería y nóminas: <a href="https://sistemas.sucova.cloud">sistemas.sucova.cloud</a>.</p>
-        <h2>Contim</h2>
-        <p>Sistema empresarial en desarrollo: punto de venta, administración, contabilidad, facturación, recursos humanos, inventarios y costeo.</p>
-        <p>Contacto: <a href="mailto:soporte@servicios.sucova.cloud">soporte@servicios.sucova.cloud</a></p>
-      </main>
-    </noscript>
-    <script type="module" src="/src/main.jsx"></script>
+    <!--APP-->
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>

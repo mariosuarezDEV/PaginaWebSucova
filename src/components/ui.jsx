@@ -1,21 +1,13 @@
-import { motion } from "framer-motion";
-import logo from "../assets/sucova-logo.svg";
-import logoNeg from "../assets/sucova-logo-negativo.svg";
+import { NOMBRE, LEMA } from "../assets/logo-trazos";
 
 export const wrap = "mx-auto max-w-6xl px-4 sm:px-6";
 
-export function Reveal({ children, delay = 0, className = "", as = "div" }) {
-  const M = motion[as];
+// Aparece al llegar a la pantalla: main.js le pone la clase "visible" (estilos .aparece en index.css).
+export function Reveal({ children, delay = 0, className = "", as: Tag = "div" }) {
   return (
-    <M
-      className={className}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <Tag className={`aparece ${className}`.trim()} style={delay ? { "--espera": `${delay.toFixed(2)}s` } : undefined}>
       {children}
-    </M>
+    </Tag>
   );
 }
 
@@ -41,8 +33,28 @@ export function SectionHead({ kicker, title, text, dark = false }) {
   );
 }
 
-export function Logo({ dark = false, className = "h-9" }) {
-  return <img src={dark ? logoNeg : logo} alt="Sucova, software y contabilidad" className={`w-auto ${className}`} width="216" height="64" />;
+// Logotipo. Los trazos van una sola vez en la página (LogoTrazos) y cada uso toma sus colores de
+// --logo-tinta, --logo-fondo y --logo-lema (index.css).
+export function LogoTrazos() {
+  return (
+    <svg width="0" height="0" className="absolute" aria-hidden="true">
+      <symbol id="logo-sucova" viewBox="0 0 216.1 64">
+        <rect width="64" height="64" rx="15" style={{ fill: "var(--logo-tinta)" }} />
+        <path d={paths.S} style={{ fill: "var(--logo-fondo)" }} />
+        <circle cx="45" cy="45" r="5" fill="#e5b454" />
+        <path d={NOMBRE} style={{ fill: "var(--logo-tinta)" }} />
+        <path d={LEMA} style={{ fill: "var(--logo-lema)" }} />
+      </symbol>
+    </svg>
+  );
+}
+
+export function Logo({ className = "h-9" }) {
+  return (
+    <svg viewBox="0 0 216.1 64" className={`w-auto ${className}`} role="img" aria-label="Sucova, software y contabilidad">
+      <use href="#logo-sucova" />
+    </svg>
+  );
 }
 
 // Isotipos de la familia: misma retícula de segmentos, letra y color propios.
