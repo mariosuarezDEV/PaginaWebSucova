@@ -1,7 +1,7 @@
 import { FaCheck, FaPlus, FaEnvelope } from "react-icons/fa6";
-import { services, fadi, contim, steps, founders, FADI_URL, EMAIL, nav } from "../data/content";
+import { services, curh, fadi, contim, steps, founders, CURH_URL, FADI_URL, EMAIL, nav } from "../data/content";
 import { faq } from "../data/faq";
-import { Reveal, SectionHead, Kicker, Dot, Logo, Isotipo, ExternalIcon, wrap } from "./ui";
+import { Reveal, SectionHead, Kicker, Dot, Logo, Isotipo, CurhIcon, ExternalIcon, wrap } from "./ui";
 
 export function Services() {
   return (
@@ -55,11 +55,54 @@ export function Systems() {
     <section id="sistemas" className="relative border-y border-line bg-white py-24 sm:py-28">
       <div className={wrap}>
         <SectionHead kicker="Nuestros sistemas" title={<>Software hecho por Sucova<Dot /></>}
-          text="Además de desarrollar para otros, construimos nuestros propios sistemas. Cada uno lleva su propia letra y color, con el mismo punto ámbar." />
+          text="Además de desarrollar para otros, construimos nuestros propios sistemas. CURH y Fadi ya están en línea, y trabajan juntos para timbrar tu nómina." />
+
+        {/* CURH: el producto principal */}
+        <Reveal>
+          <article className="relative isolate overflow-hidden rounded-[2rem] bg-curh p-7 text-white sm:p-10 lg:p-12">
+            <div className="grid-dark absolute inset-0 -z-10" />
+            <div className="grid items-end gap-8 lg:grid-cols-[1.7fr_1fr] lg:gap-12">
+              <div>
+                <div className="flex flex-wrap items-center gap-4">
+                  <CurhIcon className="h-16 w-16 sm:h-20 sm:w-20" />
+                  <div>
+                    <h3 className="text-5xl font-extrabold leading-none sm:text-6xl">CURH</h3>
+                    <p className="mt-2 font-mono text-xs uppercase tracking-[0.2em] text-amber">{curh.tagline}</p>
+                  </div>
+                  <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider">
+                    <span className="h-1.5 w-1.5 rounded-full bg-amber" />Disponible
+                  </span>
+                </div>
+                <p className="mt-7 text-lg leading-relaxed text-white/85 sm:text-xl sm:leading-relaxed">{curh.text}</p>
+                <ul className="mt-6 flex flex-wrap gap-2">
+                  {curh.perks.map((p) => (
+                    <li key={p} className="rounded-full border border-white/20 px-3 py-1 text-sm text-white/90">{p}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="lg:text-right">
+                <a href={CURH_URL} target="_blank" rel="noopener"
+                  className="inline-flex items-center gap-2 rounded-full bg-amber px-7 py-4 text-lg font-semibold text-ink transition hover:bg-amber-300">
+                  Ir a CURH <ExternalIcon />
+                </a>
+                <p className="mt-3 font-mono text-xs text-white/70">curh.sucova.cloud</p>
+              </div>
+            </div>
+            <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {curh.modules.map((m) => (
+                <li key={m.title} className="rounded-2xl bg-white/[0.08] p-5">
+                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-white text-lg text-curh"><m.icon /></span>
+                  <h4 className="mt-4 font-display text-lg font-bold">{m.title}</h4>
+                  <p className="mt-1 text-sm leading-relaxed text-white/80">{m.text}</p>
+                </li>
+              ))}
+            </ul>
+          </article>
+        </Reveal>
 
         {/* Fadi */}
-        <Reveal>
-          <article className="overflow-hidden rounded-[2rem] bg-fadi text-white">
+        <Reveal delay={0.1}>
+          <article className="mt-6 overflow-hidden rounded-[2rem] bg-fadi text-white">
             <div className="grid gap-10 p-7 sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:p-12">
               <div>
                 <div className="flex flex-wrap items-center gap-4">
@@ -181,7 +224,7 @@ export function FAQ() {
   return (
     <section id="preguntas" className={`${wrap} py-24 sm:py-28`}>
       <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
-        <SectionHead kicker="Preguntas frecuentes" title={<>Lo que más nos preguntan<Dot /></>} text="Respuestas rápidas sobre Sucova, Fadi y Contim." />
+        <SectionHead kicker="Preguntas frecuentes" title={<>Lo que más nos preguntan<Dot /></>} text="Respuestas rápidas sobre Sucova, CURH, Fadi y Contim." />
         <div className="space-y-3">
           {faq.map((f, k) => (
             <Reveal key={f.q} delay={k * 0.04}>
@@ -214,8 +257,8 @@ export function Contact() {
             <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 rounded-full bg-amber px-6 py-3 font-semibold text-ink transition hover:bg-amber-300">
               <FaEnvelope /> Escríbenos
             </a>
-            <a href={FADI_URL} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 font-semibold text-white transition hover:border-white hover:bg-white/5">
-              Conoce Fadi <ExternalIcon />
+            <a href={CURH_URL} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 font-semibold text-white transition hover:border-white hover:bg-white/5">
+              Conoce CURH <ExternalIcon />
             </a>
           </div>
           <p className="mt-6 break-all font-mono text-sm text-white/60">{EMAIL}</p>
@@ -243,6 +286,7 @@ export function Footer() {
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-ink-400">Contacto</p>
           <ul className="mt-4 space-y-2 text-sm">
             <li><a href={`mailto:${EMAIL}`} className="break-all text-ink-600 hover:text-ink">{EMAIL}</a></li>
+            <li><a href={CURH_URL} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-ink-600 hover:text-ink">CURH · curh.sucova.cloud <ExternalIcon /></a></li>
             <li><a href={FADI_URL} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-ink-600 hover:text-ink">Fadi · sistemas.sucova.cloud <ExternalIcon /></a></li>
           </ul>
         </div>
