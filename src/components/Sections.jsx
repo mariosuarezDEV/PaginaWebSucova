@@ -196,7 +196,7 @@ export function Team() {
   return (
     <section id="equipo" className="relative isolate overflow-hidden bg-ink py-24 sm:py-28">
       <div className="grid-dark absolute inset-0 -z-10" />
-      <div className="absolute -left-40 bottom-0 -z-10 h-96 w-96 rounded-full bg-fadi/40 blur-[110px]" />
+      <div className="brillo absolute -bottom-[14rem] -left-[24rem] -z-10 h-[52rem] w-[52rem] opacity-32" />
       <div className={wrap}>
         <SectionHead dark kicker="Equipo" title={<>Quiénes estamos detrás<Dot /></>} text="Dos socios fundadores, dos especialidades: la contabilidad y la tecnología." />
         <div className="grid gap-5 md:grid-cols-2">
@@ -249,7 +249,7 @@ export function Contact() {
       <Reveal>
         <div className="relative isolate overflow-hidden rounded-[2rem] bg-ink px-6 py-14 text-center sm:px-12 sm:py-16">
           <div className="grid-dark absolute inset-0 -z-10" />
-          <div className="absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-fadi/50 blur-[100px]" />
+          <div className="brillo absolute -right-[18.5rem] -top-[18.5rem] -z-10 h-[45rem] w-[45rem] opacity-38" />
           <Kicker dark className="justify-center">Contacto</Kicker>
           <h2 className="mx-auto mt-4 max-w-2xl text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">¿Qué necesita tu negocio<span className="text-amber">?</span></h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-white/70">Cuéntanos qué necesitas y te decimos cómo podemos ayudarte.</p>
