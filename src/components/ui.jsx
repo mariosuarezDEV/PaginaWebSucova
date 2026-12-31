@@ -64,6 +64,22 @@ export function Isotipo({ letter = "S", bg = "#17211d", fg = "#ffffff", dashed =
   );
 }
 
+// Logo propio de CURH: una C que abraza a dos personas. No usa la letra "C" de Isotipo, que es la de Contim.
+export function CurhIcon({ className = "h-12 w-12" }) {
+  return (
+    <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+      <rect width="64" height="64" rx="15" fill="#ffffff" />
+      <g transform="translate(8 8)" fill="#0f5e6e">
+        <path d="M36.7 11.3A18 18 0 1 0 36.7 36.7" fill="none" stroke="#0f5e6e" strokeWidth="5" strokeLinecap="round" />
+        <circle cx="20.5" cy="19.5" r="4.2" />
+        <path d="M12.8 33.5c0-4.6 3.4-8.3 7.7-8.3s7.7 3.7 7.7 8.3z" />
+        <circle cx="29.5" cy="22" r="3.6" fill="#f06a4e" />
+        <path d="M23.4 34c0-4 2.7-7.1 6.1-7.1s6.1 3.1 6.1 7.1z" opacity=".55" />
+      </g>
+    </svg>
+  );
+}
+
 export function ExternalIcon() {
   return (
     <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">

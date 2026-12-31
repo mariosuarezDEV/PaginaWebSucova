@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { FaBars, FaXmark } from "react-icons/fa6";
-import { nav, FADI_URL } from "../data/content";
+import { nav, CURH_URL } from "../data/content";
 import { Logo, ExternalIcon } from "./ui";
 
 export default function Navbar() {
@@ -29,9 +29,9 @@ export default function Navbar() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <a href={FADI_URL} target="_blank" rel="noopener"
-            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition ${solid ? "bg-fadi text-white hover:bg-fadi-700" : "bg-white text-ink hover:bg-amber"}`}>
-            Conoce Fadi <ExternalIcon />
+          <a href={CURH_URL} target="_blank" rel="noopener"
+            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition ${solid ? "bg-curh text-white hover:bg-curh-700" : "bg-white text-ink hover:bg-amber"}`}>
+            Conoce CURH <ExternalIcon />
           </a>
           <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="menu-movil" aria-label={open ? "Cerrar menú" : "Abrir menú"}
             className={`grid h-10 w-10 place-items-center rounded-full lg:hidden ${solid ? "text-ink hover:bg-ink/5" : "text-white hover:bg-white/10"}`}>

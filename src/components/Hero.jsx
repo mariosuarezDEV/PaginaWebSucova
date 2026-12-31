@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { FADI_URL } from "../data/content";
-import { Kicker, Dot, Isotipo, ExternalIcon } from "./ui";
+import { CURH_URL } from "../data/content";
+import { Kicker, Dot, Isotipo, CurhIcon, ExternalIcon } from "./ui";
 
 // Pantalla de segmentos, como la de una calculadora (el motivo de la identidad).
 const SEG = {
@@ -46,6 +46,7 @@ function SegmentDisplay() {
 
 const family = [
   { letter: "S", bg: "#ffffff", fg: "#17211d", name: "Sucova", note: "Software y contabilidad" },
+  { curh: true, name: "CURH", note: "Disponible" },
   { letter: "F", bg: "#0d5c46", fg: "#ffffff", name: "Fadi", note: "Disponible" },
   { letter: "C", dashed: true, name: "Contim", note: "En desarrollo" },
 ];
@@ -63,12 +64,12 @@ export default function Hero() {
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">
             En Sucova ofrecemos servicios contables, equipos de cómputo para negocios, desarrollo y consultoría de software.
-            Y tenemos nuestros propios sistemas: <strong className="font-semibold text-white">Fadi</strong>, para facturar, y <strong className="font-semibold text-white">Contim</strong>, en desarrollo.
+            Y tenemos nuestros propios sistemas: <strong className="font-semibold text-white">CURH</strong>, para recursos humanos y pre-nómina; <strong className="font-semibold text-white">Fadi</strong>, para facturar, y <strong className="font-semibold text-white">Contim</strong>, en desarrollo.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <a href="#servicios" className="rounded-full bg-amber px-6 py-3 font-semibold text-ink transition hover:bg-amber-300">Ver servicios</a>
-            <a href={FADI_URL} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 font-semibold text-white transition hover:border-white hover:bg-white/5">
-              Conoce Fadi <ExternalIcon />
+            <a href={CURH_URL} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 font-semibold text-white transition hover:border-white hover:bg-white/5">
+              Conoce CURH <ExternalIcon />
             </a>
           </div>
         </motion.div>
@@ -76,10 +77,12 @@ export default function Hero() {
         <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.2 }}
           className="flex flex-col items-center gap-12 lg:items-end">
           <SegmentDisplay />
-          <ul className="grid w-full max-w-md grid-cols-3 gap-3">
+          <ul className="grid w-full max-w-md grid-cols-2 gap-3">
             {family.map((f) => (
               <li key={f.name} className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur">
-                <Isotipo letter={f.letter} bg={f.bg} fg={f.fg} dashed={f.dashed} className={`h-11 w-11 ${f.dashed ? "text-white/50" : ""}`} />
+                {f.curh
+                  ? <CurhIcon className="h-11 w-11" />
+                  : <Isotipo letter={f.letter} bg={f.bg} fg={f.fg} dashed={f.dashed} className={`h-11 w-11 ${f.dashed ? "text-white/50" : ""}`} />}
                 <p className="mt-3 font-display text-lg font-bold text-white">{f.name}</p>
                 <p className="font-mono text-[10px] uppercase tracking-wider text-white/50">{f.note}</p>
               </li>

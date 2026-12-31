@@ -3,8 +3,10 @@ import {
   FaCalculator, FaLaptop, FaCode, FaLightbulb,
   FaCashRegister, FaBuildingColumns, FaFileInvoiceDollar, FaUsers, FaBoxesStacked, FaCoins,
   FaFileInvoice, FaMoneyBillTransfer as FaBank, FaIdCard,
+  FaRegClock, FaUserCheck, FaClipboardCheck, FaMoneyCheckDollar, FaMobileScreen,
 } from "react-icons/fa6";
 
+export const CURH_URL = "https://curh.sucova.cloud";
 export const FADI_URL = "https://sistemas.sucova.cloud";
 export const EMAIL = "soporte@servicios.sucova.cloud";
 
@@ -35,6 +37,21 @@ export const services = [
     text: "Te orientamos para elegir, adaptar y aprovechar el software que tu negocio necesita.",
   },
 ];
+
+// CURH: producto principal. Datos tomados de su landing (curh.sucova.cloud).
+export const curh = {
+  tagline: "Recursos humanos y pre-nómina",
+  text: "El sistema en línea para llevar a tu personal en orden: su expediente, sus horarios y su asistencia. Los retardos, las faltas y las horas extra se convierten en incidencias, y con las que tú aceptas se arma la pre-nómina de cada sucursal.",
+  modules: [
+    { icon: FaUsers, title: "Empleados", text: "Expediente con RFC, CURP, NSS y CLABE validados, contrato, salario, bajas y reingresos." },
+    { icon: FaRegClock, title: "Horarios", text: "Semanales o rotativos, revisados contra la Ley Federal del Trabajo mientras los capturas." },
+    { icon: FaUserCheck, title: "Asistencia", text: "Desde el celular con ubicación, con tarjeta NFC, capturada en línea o importada de un archivo." },
+    { icon: FaClipboardCheck, title: "Incidencias", text: "Percepciones y deducciones a tu medida. Tu equipo las acepta o las rechaza." },
+    { icon: FaMoneyCheckDollar, title: "Pre-nómina", text: "Por sucursal o por empleado, con el Excel de dispersión listo para pagar." },
+    { icon: FaMobileScreen, title: "Portal del empleado", text: "Cada persona consulta su horario y sus incidencias, y firma sus recibos de nómina." },
+  ],
+  perks: ["Hecho para México", "Permisos por perfil", "Timbrado con Fadi", "7 días de prueba gratis"],
+};
 
 // Fadi: datos tomados de su landing (sistemas.sucova.cloud).
 export const fadi = {
